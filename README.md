@@ -37,6 +37,12 @@ footer, on each place's page and in the sitemap. The rules page quotes the law a
 read it again if the age limit or the smoking rules change. Tobacco advertising on websites is banned
 in the Maldives (Regulation R-21/2025, section 37), so keep the pages to facts and never to sales talk.
 
+## Search engines
+
+`public/google65e9255e31eb40fd.html` proves to Google Search Console that the site is ours, and the rewrite in
+`vercel.json` serves it at the address Google asks for. `public/3e97d6dbf450ab71dd319d7bce970f80.txt` does the same for
+IndexNow, which tells Bing about new pages. Both are meant to be public. Leave them in place.
+
 ## What is real and what is not
 
 Venue facts were read from public pages on 27 December 2026. Seven places have a full menu here:
