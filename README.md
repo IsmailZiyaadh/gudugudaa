@@ -20,7 +20,6 @@ Live at https://gudugudaa.vercel.app
 - `src/app/best-sheesha-maldives`, `sheesha-prices`, `sheesha-flavours`, `sheesha-rules`, `ismail-ziyaadh`: the other pages. `src/components/Page.tsx` is the frame they share.
 - `src/app/sitemap.ts`, `robots.ts`: written from the same lists, so a new place gets its page and its sitemap entry by itself.
 - `public/share.jpg`: the picture shown when a link is shared.
-- `src/lib/shops.ts`: Root and OCC, which sell pipes, with Root's catalogue and stock on the day we read it.
 - `src/lib/orders.ts`: the bill sums, and the next-item suggestions.
 - `src/lib/search.ts`: name, island, typo and dish search.
 - `src/lib/geo.ts`: distances, road or sea, and the Google Maps links.
@@ -52,8 +51,8 @@ marked "about" is the middle of those published prices before tax, not the place
 Republic's sheesha price came from someone who goes there, and its page says so. The suggestions come
 from sample tables we wrote, so the page calls them our picks and never shows them as statistics.
 
-Twenty places publish their flavours. The lookup only names a place when its own menu, or a copy of it, prints that flavour. Neither shop publishes a price, so the page says so and
-never guesses one. The pipe photos belong to Root and load straight from cgtmaldives.com: they are
-not copied here, and they vanish from this site if Root takes them down.
+Twenty places publish their flavours. The lookup only names a place when its own menu, or a copy of it,
+prints that flavour. A section on shops that sell pipes was taken out on 27 December 2026 because of the
+advertising rule above. Do not bring it back without checking the law.
 
 Location is asked for only after a tap. It goes to Google Maps to draw the route, and nowhere else.

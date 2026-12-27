@@ -363,35 +363,6 @@ strong { font-weight: 600; }
 .combos h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .combos p strong { display: block; font: 800 clamp(2rem, 1.2rem + 2.2vw, 3.25rem) / 1.1 var(--display); color: var(--yellow); }
 
-/* Buy your own */
-.shops { padding: var(--gap) var(--edge); background: radial-gradient(60% 760px at 100% 0, #ffe2a6, transparent), var(--pale); } /* taste-skill-ignore */
-.shops-head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 20px clamp(24px, 4vw, 72px); align-items: end; }
-.shop { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px clamp(24px, 4vw, 72px); margin-top: 56px; }
-.shop h3 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); }
-.shop-text p { max-width: 54ch; margin-top: 12px; }
-.shop-occ { margin-top: 80px; }
-.branches { display: grid; gap: 20px; align-content: start; }
-.branches li { display: grid; gap: 2px; }
-.branch-go { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.branch-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.shops .pick { margin-top: 32px; }
-.shops .pick button:not([aria-pressed="true"]), .shops .btn.quiet { background: var(--white); }
-.pipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 44%), 1fr)); gap: 28px 12px; margin-top: 20px; }
-.pipe { display: grid; gap: 2px; font-size: var(--s-small); line-height: 1.4; text-decoration: none; }
-.pipe strong { margin-top: 10px; font-size: var(--s-body); line-height: 1.3; }
-/* Root shoots on white with a lot of room at the sides, so crop in to the pipe. */
-.pipe-pic { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: #fff; text-align: center; }
-.pipe-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
-.pipe-pic span { padding: 20px; }
-.pipe[data-stock="out"] .pipe-pic img { opacity: 0.45; }
-.pipe-code { white-space: nowrap; }
-.pipe-stock { font-weight: 600; }
-.pipe-stock::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #1f8a5b; }
-.pipe[data-stock="low"] .pipe-stock::before { background: #d98300; }
-.pipe[data-stock="out"] .pipe-stock::before { background: #8b837c; }
-.pipes-more { margin-top: 28px; }
-.shops > .small { max-width: 70ch; margin-top: 24px; }
-
 /* Good to know */
 .know { background: radial-gradient(60% 900px at 85% 30%, #d9401a, transparent), linear-gradient(in oklab, #b01a0f, #6d0d07); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 112px); padding: var(--gap) var(--edge); overflow: clip; }
 .questions { display: grid; gap: 6px; margin-top: 44px; }
@@ -435,7 +406,7 @@ strong { font-weight: 600; }
 .foot-nav [data-to="tonight"] .foot-icon { background: var(--black); color: var(--yellow); }
 .foot-nav [data-to="pairs"] { background: radial-gradient(120% 90% at 85% 0%, #ef7a2c, transparent 62%), linear-gradient(165deg, #d8431a, #8d140b); } /* taste-skill-ignore */
 .foot-nav [data-to="flavours"] { background: radial-gradient(120% 90% at 85% 0%, #8fae3a, transparent 62%), linear-gradient(165deg, #4d6b1c, #24380d); } /* taste-skill-ignore */
-.foot-nav [data-to="buy"] { background: radial-gradient(120% 90% at 85% 0%, #3d8fb0, transparent 62%), linear-gradient(165deg, #1b5a78, #0b2c42); } /* taste-skill-ignore */
+.foot-nav [data-to="best-sheesha-maldives"] { background: radial-gradient(120% 90% at 85% 0%, #3d8fb0, transparent 62%), linear-gradient(165deg, #1b5a78, #0b2c42); } /* taste-skill-ignore */
 .foot-nav [data-to="know"] { background: radial-gradient(120% 90% at 85% 0%, #7d4a66, transparent 62%), linear-gradient(165deg, #56324d, #2a1626); } /* taste-skill-ignore */
 .foot-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
 .foot-end > p { margin-right: auto; font-weight: 600; }
@@ -465,8 +436,6 @@ strong { font-weight: 600; }
   .pair:hover img { transform: scale(1.04); }
   .row:not([aria-pressed="true"]):hover { background: rgb(255 253 248 / 0.75); }
   .lookup-who button:hover { background: rgb(255 253 248 / 0.1); }
-  .pipe:hover img { transform: scale(1.05); }
-  .pipe:hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
   .top nav a:hover { text-decoration: underline; }
   .credits a:hover { text-decoration-color: currentColor; }
   .foot-nav a:hover { transform: translateY(-4px); }
@@ -610,7 +579,7 @@ strong { font-weight: 600; }
   .pair[data-kind="nuts"]::after { background: linear-gradient(in oklab to top, var(--tint) 42%, color-mix(in oklab, var(--tint), transparent 25%) 54%, transparent 74%); } /* taste-skill-ignore */
 }
 @media (max-width: 899px) {
-  .places-head, .places-body, .lookup, .shops-head, .shop, .tonight, .pairs-text, .know, .combos { grid-template-columns: minmax(0, 1fr); }
+  .places-head, .places-body, .lookup, .tonight, .pairs-text, .know, .combos { grid-template-columns: minmax(0, 1fr); }
   .detail { display: none; }
   /* The list runs full width here, so keep the glow above it and out from under the island names. */
   .places { background: radial-gradient(90% 400px at 100% 0, #ffe2a6, transparent), var(--pale); } /* taste-skill-ignore */

@@ -30,7 +30,6 @@ export default function Home() {
           <a href="#flavours">Flavours</a>
           <a href="#tonight">Your bill</a>
           <a href="#pairs">Goes with</a>
-          <a href="#buy">Buy a pipe</a>
           <a href="#know">Good to know</a>
         </nav>
       </header>

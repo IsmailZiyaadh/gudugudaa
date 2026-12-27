@@ -10,7 +10,7 @@ const links = [
   { to: "/#flavours", icon: "leaf", name: "Flavours", note: "Who has yours, and the price" },
   { to: "/#tonight", icon: "bill", name: "Your bill", note: "Add it up before you go" },
   { to: "/#pairs", icon: "glass", name: "Goes with", note: "Water, nuts and seven more" },
-  { to: "/#buy", icon: "bag", name: "Buy a pipe", note: "Root and OCC, with photos" },
+  { to: "/best-sheesha-maldives", icon: "star", name: "Best rated", note: "In order of Google score" },
   { to: "/#know", icon: "book", name: "Good to know", note: "The law, Fridays, what has closed" },
 ] as const;
 
@@ -26,7 +26,7 @@ export function Foot() {
         <p className="foot-date"><Icon name="clock" />Prices and hours checked on {CHECKED.text}. Ring before a long trip.</p>
         <nav className="foot-nav" aria-label="Footer">
           {links.map((l) => (
-            <a key={l.to} href={l.to} data-to={l.to.slice(2)}>
+            <a key={l.to} href={l.to} data-to={l.to.replace(/^\/#?/, "")}>
               <span className="foot-icon"><Icon name={l.icon} /></span>
               <strong>{l.name}</strong>
               <span>{l.note}</span>
@@ -47,7 +47,7 @@ export function Foot() {
           <details className="credits">
             <summary className="btn quiet"><Icon name="camera" />Photo credits</summary>
             <div>
-              <p>The nuts photo was sent to us. The pipes for sale are Root’s own photos, shown from its website. The rest are from Wikimedia Commons, cropped and resized.</p>
+              <p>The nuts photo was sent to us. The rest are from Wikimedia Commons, cropped and resized.</p>
               <ul>
                 {credits.map((c) => (
                   <li key={c.of}>
