@@ -15,7 +15,9 @@ export type Opening = { hurry: () => void; dispose: () => void };
 
 /** Seconds. The page is put in place at `show`, while the smoke is thickest. */
 const T = { blow: 0.5, stop: 1.5, show: 1.55, clear: 1.6, end: 3.7 };
-const STEP = 1 / 60;
+/** The longest slice the smoke moves in at once, and the longest gap between frames it makes up for. */
+const STEP = 1 / 40;
+const GAP = 0.15;
 
 const ramp = (a: number, b: number, t: number) => THREE.MathUtils.smoothstep(t, a, b);
 
@@ -321,11 +323,10 @@ export function playOpening(o: {
   const large = 1.8 * Math.hypot(wide, 1) / 2 + 0.25;
   const size = (s: number) => small * (large / small) ** (ramp(T.blow + 0.02, T.show, s) ** 0.8) * (1 + 0.2 * Math.max(0, s - T.show));
   let shown = false;
-  let hurried = false;
+  let hurried = 0; // when, or 0
   let gone = false;
   let raf = 0;
   let last = 0;
-  let owed = 0;
   let warm = 0;
 
   const middle = new THREE.Vector2();
@@ -337,8 +338,9 @@ export function playOpening(o: {
     o.onShow();
   };
 
-  const advance = () => {
-    t += STEP * (hurried ? 2 : 1);
+  const advance = (dt: number) => {
+    t += dt * (hurried ? 2 : 1);
+    u.uDt.value = dt;
     const { mouth, past, coals } = o.aim();
     spot(mouth, u.uMouth.value);
     spot(coals, u.uCoals.value);
@@ -349,9 +351,9 @@ export function playOpening(o: {
     u.uTime.value = t;
     u.uBlow.value = blow;
     u.uReach.value = size(t);
-    u.uSwell.value = Math.log(size(t + STEP) / size(t)) / STEP;
+    u.uSwell.value = Math.log(size(t + dt) / size(t)) / dt;
     u.uScale.value = Math.max(0.16, size(t) / large);
-    u.uFill.value = hurried ? 0 : 0.3 * ramp(T.blow, T.blow + 0.1, t) * (1 - ramp(T.show - 0.1, T.show + 0.1, t));
+    u.uFill.value = hurried ? 0 : (1 - 0.7 ** (dt * 60)) * ramp(T.blow, T.blow + 0.1, t) * (1 - ramp(T.show - 0.1, T.show + 0.1, t));
     u.uLift.value = 0.05 + 0.16 * ramp(T.clear, T.clear + 0.8, t);
     // It swells from just past the mouthpiece, then from the middle of the window.
     middle.set(wide / 2, 0.5);
@@ -376,14 +378,13 @@ export function playOpening(o: {
       last = now;
       return;
     }
-    owed = Math.min(owed + (now - last) / 1000, STEP * 3);
+    // Keep real time on a slow device: bigger slices, never slow motion.
+    const gap = Math.min(Math.max((now - last) / 1000, 0.001), GAP);
     last = now;
-    while (owed >= STEP) {
-      owed -= STEP;
-      advance();
-    }
+    const slices = Math.ceil(gap / STEP);
+    for (let i = 0; i < slices; i++) advance(gap / slices);
     show();
-    if (t >= T.end) dispose();
+    if (t >= T.end || (hurried && now - hurried > 1500)) dispose();
   };
 
   let hx = 0, hy = 0, held = false;
@@ -398,12 +399,14 @@ export function playOpening(o: {
   /** They want to get on with it: show the page now and let the smoke go quickly. */
   const hurry = () => {
     if (hurried || gone) return;
-    hurried = true;
+    hurried = performance.now();
     t = Math.max(t, T.clear);
     reveal();
   };
   const lost = () => dispose();
-  const signs = ["wheel", "touchstart", "pointerdown", "keydown", "scroll"] as const;
+  const signs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  // Browsers nudge the page a little on their own as it loads, so only a real scroll counts.
+  const scrolled = () => { if (window.scrollY > 80) hurry(); };
 
   const dispose = () => {
     if (gone) return;
@@ -411,6 +414,7 @@ export function playOpening(o: {
     cancelAnimationFrame(raf);
     window.removeEventListener("pointermove", hand);
     signs.forEach((s) => window.removeEventListener(s, hurry));
+    window.removeEventListener("scroll", scrolled);
     canvas.removeEventListener("webglcontextlost", lost);
     o.breathe(0);
     reveal();
@@ -425,6 +429,7 @@ export function playOpening(o: {
 
   window.addEventListener("pointermove", hand, { passive: true });
   signs.forEach((s) => window.addEventListener(s, hurry, { passive: true }));
+  window.addEventListener("scroll", scrolled, { passive: true });
   canvas.addEventListener("webglcontextlost", lost);
   raf = requestAnimationFrame(loop);
   return { hurry, dispose };

@@ -76,7 +76,7 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
         opening = playOpening({ aim, breathe, onShow: show });
         if (!opening) show();
         // If drawing stalls, never leave the words hidden behind it.
-        else rescue = window.setTimeout(() => opening?.hurry(), 6000);
+        else rescue = window.setTimeout(() => { if (html.dataset.open === "blow") opening?.hurry(); }, 3000);
       })
       .catch(() => {
         delete html.dataset.open;
