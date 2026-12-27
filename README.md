@@ -2,6 +2,8 @@
 
 A static guide to sheesha in the Maldives. Next.js, React and three.js.
 
+Live at https://gudugudaa.vercel.app
+
     npm install
     npm run dev      # http://localhost:3000
     npm run build    # writes the finished site to out/
