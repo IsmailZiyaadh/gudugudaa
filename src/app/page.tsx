@@ -36,9 +36,16 @@ const questions = [
   },
 ];
 
+/**
+ * Hold the words back for the smoke, before anything is painted. Only for a
+ * plain visit to the top of the page, and only where scripts and motion are on.
+ */
+const hold = `if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.open = "wait";`;
+
 export default function Home() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: hold }} />
       <header className="top">
         <a className="mark" href="#top">Gudugudaa</a>
         <nav aria-label="Main">

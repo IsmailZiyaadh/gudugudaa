@@ -20,6 +20,7 @@ Live at https://gudugudaa.vercel.app
 - `src/lib/geo.ts`: distances, road or sea, and the Google Maps links.
 - `src/lib/sheesha.ts`, `studio.ts`, `stage.ts`: the 3D model, its light and its scroll animation.
 - `public/sunset-*.webp`: the footer photo of Hulhumalé, by Shaaz Ahmed (CC BY-SA 3.0).
+- `src/lib/opening.ts`: the smoke blown from the pipe when the page opens, a small fluid simulation in three.js. It is skipped for reduced motion, slow loads and `#section` links, and any scroll, tap or key cuts it short.
 - `src/app/not-found.tsx`, `src/components/Smoke.tsx`: the 404 page, where smoke from the coals writes the number.
 - `public/items/`: photos from Wikimedia Commons, credited in `src/lib/credits.ts` and in the footer. `nuts.webp` was supplied by the site owner. `pipe.webp` is a still of our own 3D model.
 

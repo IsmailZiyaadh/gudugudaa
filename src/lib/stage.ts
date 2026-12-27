@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { buildSheesha, PARTS, POSE } from "./sheesha";
+import type { Spot } from "./opening";
 import { studio } from "./studio";
 
 type Key = { at: number; apart: number; y: number; dist: number; turn: number };
@@ -55,7 +56,15 @@ function puff() {
   return new THREE.CanvasTexture(c);
 }
 
-export type Stage = { setProgress: (p: number) => void; setVisible: (v: boolean) => void; dispose: () => void };
+export type Stage = {
+  setProgress: (p: number) => void;
+  setVisible: (v: boolean) => void;
+  /** Draw on the pipe, 0 to 1: the coals flare and the water bubbles harder. */
+  breathe: (level: number) => void;
+  /** Where the mouthpiece, a point just past it, and the coals are on the canvas. */
+  aim: () => { mouth: Spot; past: Spot; coals: Spot };
+  dispose: () => void;
+};
 
 export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean }): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -101,6 +110,8 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
   let raf = 0;
   let last = performance.now();
   let clock = 0;
+  let breath = 0;
+  let fizz = 0;
   let stacked = false;
   let px = 0, py = 0, vx = 0, vy = 0, mx = 0, my = 0;
   const dummy = new THREE.Object3D();
@@ -145,7 +156,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
     camera.position.set(0, k.y + k.dist * 0.11 - py * 0.25, k.dist * narrow);
     camera.lookAt(0, k.y, 0);
 
-    pipe.embers.emissiveIntensity = 1.5 + Math.sin(clock * 1.9) * 0.35 + Math.sin(clock * 5.3) * 0.12;
+    pipe.embers.emissiveIntensity = 1.5 + Math.sin(clock * 1.9) * 0.35 + Math.sin(clock * 5.3) * 0.12 + breath * 3.2;
 
     pipe.root.updateMatrixWorld();
     pipe.smokeOrigin.getWorldPosition(origin);
@@ -161,7 +172,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
 
     for (let i = 0; i < pipe.bubbles.count; i++) {
       const seed = (i * 0.618) % 1;
-      const t = (clock * (0.35 + seed * 0.3) + seed * 7) % 1;
+      const t = ((clock + fizz) * (0.35 + seed * 0.3) + seed * 7) % 1;
       const r = 0.06 + seed * 0.3 * (0.4 + t);
       const a = i * 2.4 + clock * 0.6;
       dummy.position.set(Math.cos(a) * r, 0.42 + t * 0.43, Math.sin(a) * r);
@@ -178,6 +189,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     clock += dt;
+    fizz += dt * breath * 4;
     current += (target - current) * (1 - Math.exp(-dt * 9));
     if (Math.abs(target - current) < 0.0004) current = target;
     // A soft spring on the pointer, so the pipe has some weight.
@@ -186,6 +198,11 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
     px += vx * dt;
     py += vy * dt;
     draw();
+  };
+
+  const place = (o: THREE.Object3D, up = 0): Spot => {
+    const p = o.localToWorld(new THREE.Vector3(0, up, 0)).project(camera);
+    return { x: (p.x + 1) / 2, y: (1 - p.y) / 2 };
   };
 
   const onMove = (e: PointerEvent) => {
@@ -214,6 +231,10 @@ export function createStage(canvas: HTMLCanvasElement, opts: { still: boolean })
         }
       } else target = p;
     },
+    breathe(level) {
+      breath = level;
+    },
+    aim: () => ({ mouth: place(pipe.mouth), past: place(pipe.mouth, 0.3), coals: place(pipe.smokeOrigin, -0.2) }),
     setVisible(v) {
       if (opts.still || v === visible) return;
       visible = v;

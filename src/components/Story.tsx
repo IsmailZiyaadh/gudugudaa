@@ -6,6 +6,12 @@ import { spread } from "@/lib/orders";
 import { openTill2, venues, type Venue } from "@/lib/venues";
 import { Finder } from "./Finder";
 
+/**
+ * How long the page waits for the smoke, in ms from opening it. Past this the
+ * words come in on their own (see "Opening" in globals.css) and it is skipped.
+ */
+const PATIENCE = 3500;
+
 const range = (kind: Kind) => rangeOf(kind).join(" to ");
 const [fourLow, fourHigh] = spread("four");
 
@@ -34,7 +40,10 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
     const el = root.current!;
     const screens = [...el.querySelectorAll<HTMLElement>("[data-screen]")];
     let stage: import("@/lib/stage").Stage | undefined;
+    let opening: import("@/lib/opening").Opening | undefined;
+    let rescue = 0;
     let dead = false;
+    const html = document.documentElement;
 
     const update = () => {
       const mid = window.innerHeight / 2;
@@ -49,8 +58,8 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
     };
 
     const io = new IntersectionObserver(([e]) => stage?.setVisible(e.isIntersecting));
-    import("@/lib/stage")
-      .then(({ createStage }) => {
+    Promise.all([import("@/lib/stage"), import("@/lib/opening")])
+      .then(([{ createStage }, { playOpening }]) => {
         if (dead) return;
         stage = createStage(canvas.current!, {
           still: matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -58,8 +67,21 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
         update();
         io.observe(el);
         setReady("live");
+
+        if (html.dataset.open !== "wait" || performance.now() > PATIENCE) return;
+        if (window.scrollY > 40 || document.hidden) return void delete html.dataset.open;
+        const { aim, breathe } = stage;
+        const show = () => { html.dataset.open = "show"; };
+        html.dataset.open = "blow";
+        opening = playOpening({ aim, breathe, onShow: show });
+        if (!opening) show();
+        // If drawing stalls, never leave the words hidden behind it.
+        else rescue = window.setTimeout(() => opening?.hurry(), 6000);
       })
-      .catch(() => setReady("none"));
+      .catch(() => {
+        delete html.dataset.open;
+        setReady("none");
+      });
 
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -68,6 +90,9 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
       io.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      clearTimeout(rescue);
+      opening?.dispose();
+      if (opening || performance.now() > PATIENCE) delete html.dataset.open;
       stage?.dispose();
     };
   }, []);

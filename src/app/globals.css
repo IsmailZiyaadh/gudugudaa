@@ -152,6 +152,18 @@ strong { font-weight: 600; }
     .foot-word { animation: rise-far linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
+/* Opening: smoke is blown from the pipe and the page comes out of it (opening.ts).
+   Until it starts the words wait, and if it never does they arrive by themselves. */
+.opening { position: fixed; inset: 0; z-index: 10; width: 100%; height: 100%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-open] :is(.top, .hero .words > *) { animation: emerge 1300ms var(--ease-out) 4s backwards; }
+  :root[data-open="blow"] :is(.top, .hero .words > *) { animation: none; opacity: 0; }
+  :root[data-open="show"] :is(.top, .hero .words > *) { animation-delay: 0ms; }
+  :root[data-open="show"] .hero .words > :nth-child(2) { animation-delay: 120ms; }
+  :root[data-open="show"] .hero .words > :nth-child(3) { animation-delay: 220ms; }
+  :root[data-open="show"] .hero .words > :nth-child(4) { animation-delay: 300ms; }
+}
+@keyframes emerge { from { opacity: 0; filter: blur(14px); transform: translateY(18px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 @keyframes arrive { from { transform: translateY(28px); } }
 @keyframes surface { from { opacity: 0.25; transform: translateY(28px); } }

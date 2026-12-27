@@ -15,6 +15,8 @@ export type Sheesha = {
   bubbles: THREE.InstancedMesh;
   embers: THREE.MeshStandardMaterial;
   smokeOrigin: THREE.Object3D;
+  /** The open end of the mouthpiece. Its y axis is the way a breath would leave it. */
+  mouth: THREE.Object3D;
   dispose: () => void;
 };
 
@@ -450,6 +452,9 @@ export function buildSheesha(): Sheesha {
   handle.position.copy(path.getPointAt(1));
   handle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), path.getTangentAt(1));
   parts.hose.add(handle);
+  const mouth = new THREE.Object3D();
+  mouth.position.y = 0.94;
+  handle.add(mouth);
   ring(parts.hose, 0.07, 0.025, 0, yellow).position.copy(path.getPointAt(0));
 
   const smokeOrigin = new THREE.Object3D();
@@ -462,7 +467,7 @@ export function buildSheesha(): Sheesha {
     if (o instanceof THREE.Mesh && !clear.has(o.material)) o.castShadow = o.receiveShadow = true;
   });
 
-  return { root, parts, bubbles, embers, smokeOrigin, dispose: () => trash.forEach((t) => t.dispose()) };
+  return { root, parts, bubbles, embers, smokeOrigin, mouth, dispose: () => trash.forEach((t) => t.dispose()) };
 }
 
 /** Where each part sits when the pipe is whole, and once it has come apart. */
