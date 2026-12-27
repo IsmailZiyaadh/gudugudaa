@@ -29,7 +29,8 @@ Live at https://gudugudaa.vercel.app
 Venue facts were read from public pages on 27 December 2026. Seven places have a full menu here:
 Malika Al Layl, Tajine, Kinza, Lyre, Ruby Lounge, B.Heaven and Jumeirah's Café Lounge. Another
 set of resorts has its sheesha price, and its drinks prices where it publishes them. Any price
-marked "about" is the middle of those published prices, not the place's own. The suggestions come
+marked "about" is the middle of those published prices before tax, not the place's own. Coffee
+Republic's sheesha price came from someone who goes there, and its page says so. The suggestions come
 from sample tables we wrote, so the page calls them our picks and never shows them as statistics.
 
 Nineteen places publish their flavours. Neither shop publishes a price, so the page says so and

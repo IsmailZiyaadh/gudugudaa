@@ -6,6 +6,7 @@ import { distanceKm, formatKm } from "@/lib/geo";
 import { formatRanges, statusAt, type Status } from "@/lib/hours";
 import { menuOf } from "@/lib/menus";
 import { money } from "@/lib/money";
+import { allIn } from "@/lib/orders";
 import { search } from "@/lib/search";
 import { groupOf, hasMood, islands, moods, RESORTS, venues, type Mood, type Venue } from "@/lib/venues";
 import { Directions } from "./Directions";
@@ -57,6 +58,12 @@ function Detail({ v, status, here, route, setRoute, onBill, title: Title = "h3" 
           <dd>
             <strong>{v.sheesha ?? "Price not published"}</strong>
             {v.sheeshaNote && <span>{v.sheeshaNote}</span>}
+            {!v.resort && (
+              <span>
+                With water, nuts, service and tax, about {money(allIn(v.id), menu.currency)}
+                {v.sheesha ? "." : ", going by places that do share their prices."}
+              </span>
+            )}
           </dd>
         </div>
         <div>

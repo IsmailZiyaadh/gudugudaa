@@ -39,6 +39,8 @@ export type Venue = {
   /** Published price of one sheesha, as printed. */
   sheesha: string | null;
   sheeshaNote?: string;
+  /** The price came from a person who goes there, not from anything the place publishes. */
+  told?: true;
   orders?: string;
   people?: string;
   sources: { label: string; href: string }[];
@@ -780,16 +782,16 @@ export const venues: Venue[] = [
   {
     id: "coffee-republic", name: "Coffee Republic",
     island: "Hulhumalé", lat: 4.2190652, lng: 73.5379375,
-    place: "Hulhumalé",
+    place: "Near the ferry terminal, Hulhumalé",
     moods: ["eat"],
-    blurb: "A neighbourhood coffee shop that opened in July 2023, with sandwiches, salads and sweet teas.",
+    blurb: "A coffee shop by the ferry terminal, open since July 2023. Sandwiches and coffee downstairs, sheesha upstairs in the open air.",
     hours: [[h(8), next(0)]], friday: null,
     hoursNote: "Google's Sunday hours. We could not read the other days.",
-    rating: 3.5, phone: "301-1501", sheesha: null,
-    sheeshaNote: "Someone who lives here told us they serve it. We found nothing online that says so, so ring first.",
+    rating: 3.5, phone: "301-1501", sheesha: "MVR 160 to 180", told: true,
+    sheeshaNote: "Before service and tax. Told to us by someone who goes there, as it is not on the menu board. One reviewer was told the outdoor area is only for people ordering sheesha.",
     orders: "Coffee and a sandwich.",
     sources: [
-      { label: "Google Maps", href: google("Coffee Republic Hulhumale Maldives") },
+      { label: "Google Maps, for the menu board and reviews", href: google("Coffee Republic Hulhumale Maldives") },
       { label: "President's Office, opening day", href: "https://presidency.gov.mv/PhotoGallery/View/7121" },
     ],
   },

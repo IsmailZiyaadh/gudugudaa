@@ -74,6 +74,17 @@ export function total(menu: Menu, order: Order) {
   return { subtotal: sub, extras: Math.round(extras), total: Math.round(sub + extras) };
 }
 
+/** What one sheesha with water and nuts comes to once service and tax are on, to the nearest five. */
+export function allIn(venueId: string) {
+  const m = menuOf(venueId);
+  const o: Order = {};
+  for (const kind of ["sheesha", "water", "nuts"] as const) {
+    const l = first(m, [kind]);
+    if (l) o[l.id] = 1;
+  }
+  return Math.round(total(m, o).total / 5) * 5;
+}
+
 /** Lowest and highest bill for one of the tables, across the town menus we read. */
 export const spread = (tableId: string) => {
   const t = townMenus.map((id) => total(menuOf(id), orderFor(id, tableId)).total);

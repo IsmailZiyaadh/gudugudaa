@@ -27,6 +27,10 @@ export type Menu = {
   from: "menu" | "part" | "known" | "none";
 };
 
+/** What a bill adds where the place does not say: service first, then GST on top of it. */
+const SERVICE = 0.1;
+const GST = { MVR: 0.08, USD: 0.17 };
+
 type Raw = [kind: Kind, label: string, price: number, net?: "net"];
 type Source = { currency: "MVR" | "USD"; service: number; gst: number; taxNote: string; lines: Raw[]; whole: boolean };
 
@@ -35,7 +39,7 @@ type Source = { currency: "MVR" | "USD"; service: number; gst: number; taxNote: 
  * already inside them; "plus" means they are added at the end.
  */
 const resort = (tax: "net" | "plus", lines: [kind: Kind, label: string, price: number][], note?: string): Source => ({
-  currency: "USD", service: 0.1, gst: 0.17, whole: false,
+  currency: "USD", service: SERVICE, gst: GST.USD, whole: false,
   taxNote: note ?? (tax === "net"
     ? "Service and tax are already in its own prices. We add 10% service and 17% GST only to the ones marked about."
     : "We added the usual resort 10% service and 17% GST."),
@@ -72,6 +76,18 @@ const printed: Record<string, Source> = {
       ["mojito", "Classic mojito", 70], ["juice", "Orange juice", 65], ["soda", "Coca-Cola", 40],
       ["grill", "Chicken kabab", 130], ["rice", "Chicken mandi", 170], ["sandwich", "Chicken tacos", 100], ["burger", "Beef burger", 90],
       ["sweet", "Kunafa", 50], ["sweet", "Baklava", 35],
+    ],
+  },
+  // Drinks from photos of the menu board, July 2023 to January 2024. Sheesha is not on the board:
+  // those two prices are from someone who goes there, and so is the bill they add up to.
+  "coffee-republic": {
+    currency: "MVR", service: SERVICE, gst: GST.MVR, whole: false,
+    taxNote: "We added 10% service and 8% GST. Someone who goes there says both are charged, and that a sheesha with water and nuts comes to as much as MVR 240. One reviewer’s bill, about a year ago, had no service charge.",
+    lines: [
+      ["sheesha", "Sheesha, higher price", 180], ["sheesha", "Sheesha, lower price", 160],
+      ["coffee", "Americano", 50], ["coffee", "Latte", 72], ["coffee", "Iced latte", 58], ["coffee", "Caramel macchiato", 90],
+      ["tea", "English breakfast tea", 55], ["tea", "Iced lemon tea", 55], ["tea", "Spiced chai latte", 105],
+      ["juice", "Lemonade", 115], ["juice", "Mango fruit freezer", 115],
     ],
   },
   kinza: {
@@ -222,7 +238,7 @@ const known: Record<string, [Kind, string][]> = {
   ottoman: [["coffee", "Turkish coffee"], ["tea", "Turkish tea"]],
   peppermint: [["tea", "Pink tea"]],
   cocos: [["juice", "Fresh juice"]],
-  "coffee-republic": [["sandwich", "Sandwich"], ["tea", "Sweet tea"]],
+  "coffee-republic": [["sandwich", "Sandwich"]],
   riveli: [["rice", "Seafood fried rice"], ["sandwich", "Eggs Benedict"]],
   "vintage-cafe": [["grill", "Cashew chicken"], ["pasta", "Linguine"], ["burger", "Chicken burger"]],
   chambao: [["grill", "Mediterranean plate"], ["rice", "Local curry and rice"]],
@@ -245,9 +261,9 @@ export function typical(kind: Kind, currency: "MVR" | "USD"): number | null {
   const all = Object.values(printed)
     .filter((m) => m.currency === currency)
     // The first line of each kind is the plain one; later lines are the fancier versions.
-    // A dollar price with tax inside it is brought back to its price before tax, since the bill adds tax again.
+    // A price with tax inside it is brought back to its price before tax, since the bill adds tax again.
     .flatMap((m) => m.lines.filter((l) => l[0] === kind).slice(0, 1)
-      .map((l) => (l[3] && currency === "USD" ? l[2] / ((1 + m.service) * (1 + m.gst)) : l[2])))
+      .map((l) => (l[3] ? l[2] / ((1 + SERVICE) * (1 + GST[currency])) : l[2])))
     .sort((a, b) => a - b);
   // No town menu we read sells pizza, so go by a plate of pasta.
   if (!all.length && kind === "pizza") return typical("pasta", currency);
@@ -291,8 +307,8 @@ function build(v: Venue): Menu {
   }
   return {
     currency,
-    service: src?.service ?? 0.1,
-    gst: src?.gst ?? (v.resort ? 0.17 : 0.08),
+    service: src?.service ?? SERVICE,
+    gst: src?.gst ?? GST[currency],
     taxNote: src?.taxNote ?? `Tax is not published. We assumed 10% service and ${v.resort ? 17 : 8}% GST.`,
     lines,
     from: src ? (src.whole ? "menu" : "part") : known[v.id] ? "known" : "none",
@@ -314,4 +330,4 @@ export const rangeOf = (kind: Kind) => {
   return [Math.min(...p), Math.max(...p)] as const;
 };
 
-export const publishesSheesha = venues.filter((v) => v.sheesha).length;
+export const publishesSheesha = venues.filter((v) => v.sheesha && !v.told).length;
