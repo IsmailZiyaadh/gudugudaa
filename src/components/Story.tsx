@@ -120,7 +120,7 @@ export function Story({ query, setQuery, onVenue, onIsland, onSubmit }: {
             </p>
             <Finder big value={query} onChange={setQuery} onVenue={onVenue} onIsland={onIsland} onSubmit={onSubmit}
               label="Search by name or island" placeholder="Name or island">Find a place</Finder>
-            <p className="small">For adults only. By law, you must be born before 1&nbsp;January&nbsp;2007.</p>
+            <p className="small">For adults only. By law, you must be 21 and born before 1&nbsp;January&nbsp;2007.</p>
           </div>
         </div>
 

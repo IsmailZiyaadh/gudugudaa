@@ -2,13 +2,12 @@
 
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { plain, search } from "@/lib/search";
+import { whereIs } from "@/lib/site";
 import { groupOf, islands, venues, RESORTS, type Venue } from "@/lib/venues";
 
 type Option =
   | { type: "island"; id: string; name: string; note: string }
   | { type: "venue"; id: string; name: string; note: string; venue: Venue };
-
-export const whereIs = (v: Venue) => (v.resort ? `${v.island}, ${v.atoll}` : v.atoll ? `${v.island}, ${v.atoll}` : v.island);
 
 const islandOption = (name: string): Option => {
   const i = islands.find((x) => x.name === name)!;

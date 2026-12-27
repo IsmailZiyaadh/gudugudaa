@@ -5,7 +5,8 @@ import { menuOf, rangeOf, type Kind, type Line } from "@/lib/menus";
 import { money } from "@/lib/money";
 import { groups, moveOrder, nextFor, orderFor, tables, total, type Order } from "@/lib/orders";
 import { venues } from "@/lib/venues";
-import { Finder, whereIs } from "./Finder";
+import { whereIs } from "@/lib/site";
+import { Finder } from "./Finder";
 import { Pic } from "./Pic";
 
 const pairs: { kind: Kind; name: string; why: string }[] = [

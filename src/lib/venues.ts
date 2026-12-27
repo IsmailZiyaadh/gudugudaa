@@ -428,8 +428,12 @@ export const venues: Venue[] = [
     friday: null,
     rating: 5.0,
     phone: "782-9200",
-    sheesha: null,
-    sources: [{ label: "Google Maps", href: google("/dhu:nn/ by RØG Varu by Atmosphere Maldives") }],
+    sheesha: "USD 45",
+    sheeshaNote: "Any flavour or house blend. A top-up is 19. Plus service and tax.",
+    sources: [
+      { label: "Varu’s sheesha menu", href: "https://wp-varu.eleanorapp.com/download/Shisha_Menu.pdf" },
+      { label: "Google Maps", href: google("/dhu:nn/ by RØG Varu by Atmosphere Maldives") },
+    ],
   },
   {
     id: "four-seasons",

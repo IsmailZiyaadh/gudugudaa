@@ -146,6 +146,8 @@ const printed: Record<string, Source> = {
     ],
   },
   fez: resort("net", [["sheesha", "Sheesha", 40]]),
+  // The menu file is from August 2025.
+  dhunn: resort("plus", [["sheesha", "Sheesha, any flavour", 45], ["sheesha", "A top-up", 19]], "10% service and 17% GST, as printed on the menu."),
   dusit: resort("net", [["sheesha", "Sheesha night, one person", 40]]),
   "dhoni-kuramathi": resort("net", [
     ["sheesha", "Sheesha", 51], ["water", "Acqua Panna, 750 ml", 7], ["energy", "Red Bull", 10], ["coffee", "Americano", 5], ["tea", "Premium tea", 6],

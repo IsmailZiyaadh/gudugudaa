@@ -8,11 +8,12 @@ import { menuOf } from "@/lib/menus";
 import { money } from "@/lib/money";
 import { allIn } from "@/lib/orders";
 import { search } from "@/lib/search";
+import { pathOf, whereIs } from "@/lib/site";
 import { groupOf, hasMood, islands, moods, RESORTS, venues, type Mood, type Venue } from "@/lib/venues";
 import { Directions } from "./Directions";
-import { FlavourList } from "./Flavours";
+import { FlavourList } from "./FlavourList";
 import { Pic } from "./Pic";
-import { Finder, inIsland, placesIn, whereIs } from "./Finder";
+import { Finder, inIsland, placesIn } from "./Finder";
 import type { Here } from "./useHere";
 
 function Detail({ v, status, here, route, setRoute, onBill, title: Title = "h3" }: {
@@ -50,6 +51,7 @@ function Detail({ v, status, here, route, setRoute, onBill, title: Title = "h3" 
         <button className="btn quiet" onClick={() => onBill(v.id)}>Add up a bill here</button>
         {v.phone && <a className="btn quiet" href={`tel:+960${v.phone.replace("-", "")}`}>Call {v.phone}</a>}
         {v.link && <a className="btn quiet" href={v.link.href} target="_blank" rel="noreferrer">{v.link.label}</a>}
+        <a className="btn quiet" href={pathOf(v)}>Its own page</a>
       </div>
 
       <dl className="facts">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Smoke } from "@/components/Smoke";
 import { venues } from "@/lib/venues";
 
-export const metadata: Metadata = { title: "Gone up in smoke: Gudugudaa" };
+export const metadata: Metadata = { title: "Gone up in smoke: Gudugudaa", robots: { index: false } };
 
 export default function NotFound() {
   return (
