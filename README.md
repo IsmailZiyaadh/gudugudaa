@@ -1,0 +1,28 @@
+# Gudugudaa
+
+A static guide to sheesha in the Maldives. Next.js, React and three.js.
+
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build    # writes the finished site to out/
+    npm run preview  # serves out/ on http://localhost:3000
+
+## Where things are
+
+- `src/lib/venues.ts`: the 89 places, with island, position, hours and the source of each.
+- `src/lib/menus.ts`: each place's own menu, and how a gap is filled with a typical price.
+- `src/lib/orders.ts`: the bill sums, and the next-item suggestions.
+- `src/lib/search.ts`: name, island, typo and dish search.
+- `src/lib/geo.ts`: distances, road or sea, and the Google Maps links.
+- `src/lib/sheesha.ts`, `studio.ts`, `stage.ts`: the 3D model, its light and its scroll animation.
+- `public/sunset-*.webp`: the footer photo of Hulhumalé, by Shaaz Ahmed (CC BY-SA 3.0).
+- `public/items/`: photos from Wikimedia Commons, credited in `src/lib/credits.ts` and in the footer. `nuts.webp` was supplied by the site owner. `pipe.webp` is a still of our own 3D model.
+
+## What is real and what is not
+
+Venue facts were read from public pages on 27 December 2026. Seven places have a full menu here:
+Malika Al Layl, Tajine, Kinza, Lyre, Ruby Lounge, B.Heaven and Jumeirah's Café Lounge. Any price
+marked "about" is the middle of those published prices, not the place's own. The suggestions come
+from sample tables we wrote, so the page calls them our picks and never shows them as statistics.
+
+Location is asked for only after a tap. It goes to Google Maps to draw the route, and nowhere else.
