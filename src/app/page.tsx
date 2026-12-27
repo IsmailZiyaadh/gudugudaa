@@ -6,8 +6,10 @@ import { closed, venues } from "@/lib/venues";
 
 const links = [
   { to: "#places", icon: "pin", name: "Places", note: `All ${venues.length}, island by island` },
+  { to: "#flavours", icon: "leaf", name: "Flavours", note: "Who has yours, and the price" },
   { to: "#tonight", icon: "bill", name: "Your bill", note: "Add it up before you go" },
   { to: "#pairs", icon: "glass", name: "Goes with", note: "Water, nuts and seven more" },
+  { to: "#buy", icon: "bag", name: "Buy a pipe", note: "Root and OCC, with photos" },
   { to: "#know", icon: "book", name: "Good to know", note: "The law, Fridays, what has closed" },
 ] as const;
 
@@ -29,8 +31,8 @@ const questions = [
     a: "No. The water cools the smoke but does not clean it, and an hour with a sheesha means far more puffs than a cigarette. Take breaks and drink water.",
   },
   {
-    q: "Why do some places have no price?",
-    a: "Because they do not publish one. We looked at menus, websites, Google Maps, Yo! Pages, and the Instagram and Facebook pages we could open. Where a bill needs a price we could not find, we use a typical one and mark it “about”. Hours and prices change, so call before a long trip.",
+    q: "Why do some places have no price or flavours?",
+    a: "Because they do not publish them. We looked at menus, websites, Google Maps, Yo! Pages, and the Instagram and Facebook pages we could open. Where a bill needs a price we could not find, we use a typical one and mark it “about”. Hours and prices change, so call before a long trip.",
   },
 ];
 
@@ -41,8 +43,10 @@ export default function Home() {
         <a className="mark" href="#top">Gudugudaa</a>
         <nav aria-label="Main">
           <a href="#places">Places</a>
+          <a href="#flavours">Flavours</a>
           <a href="#tonight">Your bill</a>
           <a href="#pairs">Goes with</a>
+          <a href="#buy">Buy a pipe</a>
           <a href="#know">Good to know</a>
         </nav>
       </header>
@@ -101,7 +105,7 @@ export default function Home() {
             <details className="credits">
               <summary className="btn quiet"><Icon name="camera" />Photo credits</summary>
               <div>
-                <p>The nuts photo was sent to us. The rest are from Wikimedia Commons, cropped and resized.</p>
+                <p>The nuts photo was sent to us. The pipes for sale are Root’s own photos, shown from its website. The rest are from Wikimedia Commons, cropped and resized.</p>
                 <ul>
                   {credits.map((c) => (
                     <li key={c.of}>

@@ -13,6 +13,8 @@ Live at https://gudugudaa.vercel.app
 
 - `src/lib/venues.ts`: the 89 places, with island, position, hours and the source of each.
 - `src/lib/menus.ts`: each place's own menu, and how a gap is filled with a typical price.
+- `src/lib/flavours.ts`: the flavours each menu lists, grouped by price, and the flavour lookup.
+- `src/lib/shops.ts`: Root and OCC, which sell pipes, with Root's catalogue and stock on the day we read it.
 - `src/lib/orders.ts`: the bill sums, and the next-item suggestions.
 - `src/lib/search.ts`: name, island, typo and dish search.
 - `src/lib/geo.ts`: distances, road or sea, and the Google Maps links.
@@ -28,5 +30,9 @@ Malika Al Layl, Tajine, Kinza, Lyre, Ruby Lounge, B.Heaven and Jumeirah's Café 
 set of resorts has its sheesha price, and its drinks prices where it publishes them. Any price
 marked "about" is the middle of those published prices, not the place's own. The suggestions come
 from sample tables we wrote, so the page calls them our picks and never shows them as statistics.
+
+Nineteen places publish their flavours. Neither shop publishes a price, so the page says so and
+never guesses one. The pipe photos belong to Root and load straight from cgtmaldives.com: they are
+not copied here, and they vanish from this site if Root takes them down.
 
 Location is asked for only after a tap. It goes to Google Maps to draw the route, and nowhere else.

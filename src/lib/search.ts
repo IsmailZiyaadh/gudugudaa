@@ -1,3 +1,4 @@
+import { asked, shelves } from "./flavours";
 import { menuOf } from "./menus";
 import { groupOf, islands, venues, type Venue } from "./venues";
 
@@ -41,7 +42,10 @@ const nearName = (name: string, q: string) => {
 
 const details = new Map(venues.map((v) => {
   const m = menuOf(v.id);
-  return [v.id, plain([v.place, v.atoll, v.orders, v.blurb, ...m.lines.filter((l) => !l.about).map((l) => l.label)].join(" "))];
+  const flavours = (shelves[v.id] ?? []).flatMap((s) => s.flavours);
+  // Two Apple on one menu is Double Apple on the next, so a place answers to both.
+  const alsoCalled = asked.filter((a) => flavours.some((f) => a.is.test(f))).map((a) => a.name);
+  return [v.id, plain([v.place, v.atoll, v.orders, v.blurb, ...m.lines.filter((l) => !l.about).map((l) => l.label), ...flavours, ...alsoCalled].join(" "))];
 }));
 
 export type Found = {

@@ -88,7 +88,7 @@ export const venues: Venue[] = [
     phone: "763-6760",
     sheesha: "MVR 165 to 220",
     sheeshaNote:
-      "Mint and paan 165, Al Fakher 190, Vintage 210, Adalya 220. A top-up is 110.",
+      "Mint and paan 165, Al Fakher and homemade 190, Vintage 210, Adalya 220. A top-up is 110.",
     orders: "A pot of mint tea, or the package: sheesha, a drink and a sandwich, tacos or shawarma.",
     sources: [
       { label: "Malé Travel Guide", href: "https://maletravelguide.com/eat/tajine-arabic-restaurant" },
@@ -1052,7 +1052,7 @@ export const venues: Venue[] = [
     place: "One&Only Reethi Rah", moods: ["sea", "quiet"],
     blurb: "The dearest plain sheesha we found. It is also served at Fanditha, the beach restaurant.",
     hours: [[h(11), next(1)]], friday: "same", rating: null, phone: "664-8800",
-    sheesha: "USD 99", sheeshaNote: "Fruit 125, over alcohol 150, a new head 65. Plus 10% service and tax.",
+    sheesha: "USD 99", sheeshaNote: "Sommelier’s mixes 120, fruit 125, over alcohol 150, a new head 65. Plus 10% service and tax.",
     sources: [rl("oneonly-reethi-rah/dining/rah-bar"), rl("oneonly-reethi-rah/dining/fanditha", "Fanditha's menu")],
   },
   {

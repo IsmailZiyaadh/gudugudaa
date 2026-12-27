@@ -9,6 +9,7 @@ import { money } from "@/lib/money";
 import { search } from "@/lib/search";
 import { groupOf, hasMood, islands, moods, RESORTS, venues, type Mood, type Venue } from "@/lib/venues";
 import { Directions } from "./Directions";
+import { FlavourList } from "./Flavours";
 import { Pic } from "./Pic";
 import { Finder, inIsland, placesIn, whereIs } from "./Finder";
 import type { Here } from "./useHere";
@@ -85,6 +86,8 @@ function Detail({ v, status, here, route, setRoute, onBill, title: Title = "h3" 
         {v.orders && <div><dt>To order</dt><dd><span>{v.orders}</span></dd></div>}
         {v.people && <div><dt>Reviews say</dt><dd><span>{v.people}</span></dd></div>}
       </dl>
+
+      <FlavourList v={v} />
 
       {own.length > 1 && (
         <ul className="menu" aria-label={`Prices at ${v.name}`}>
@@ -203,7 +206,7 @@ export function Places({ query, setQuery, island, setIsland, picked, setPicked, 
     <section className="places on-pale" id="places">
       <div className="places-head">
         <h2>Pick your island</h2>
-        <Finder value={query} onChange={setQuery} label="Search places" placeholder="Search a place, street or dish"
+        <Finder value={query} onChange={setQuery} label="Search places" placeholder="Search a place, dish or flavour"
           onVenue={(v) => { setQuery(v.name); choose(v.id); }} onIsland={(i) => browse(() => setIsland(i))} />
       </div>
 

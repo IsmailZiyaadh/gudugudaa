@@ -63,8 +63,8 @@ const printed: Record<string, Source> = {
     currency: "MVR", service: 0.1, gst: 0.08, whole: true,
     taxNote: "Tax may be added on top. We assumed 10% service and 8% GST.",
     lines: [
-      ["sheesha", "Sheesha, Al Fakher", 190], ["sheesha", "Sheesha, mint or paan", 165], ["sheesha", "Sheesha, Vintage", 210],
-      ["sheesha", "Sheesha, Adalya", 220], ["sheesha", "Sheesha, drink and sandwich", 360, "net"],
+      ["sheesha", "Sheesha, Al Fakher or homemade", 190], ["sheesha", "Sheesha, mint or paan", 165], ["sheesha", "Sheesha, Vintage", 210],
+      ["sheesha", "Sheesha, Adalya", 220], ["sheesha", "A top-up", 110], ["sheesha", "Sheesha, drink and sandwich", 360, "net"],
       ["water", "Water, small", 7], ["water", "Water, large", 10], ["nuts", "Nuts, small", 7], ["nuts", "Nuts, large", 10],
       ["ginger", "Bundaberg sarsaparilla", 80], ["ginger", "Bundaberg bitter lemon", 85],
       ["energy", "Red Bull", 95], ["coffee", "Americano", 48], ["coffee", "Cappuccino", 65],
@@ -159,7 +159,7 @@ const printed: Record<string, Source> = {
   ]),
   lobigili: resort("plus", [["sheesha", "Sheesha", 40.58]], "10% service and 17% GST, as printed on the menu."),
   "rah-bar": resort("plus", [
-    ["sheesha", "Sheesha, Al Fakher", 99], ["sheesha", "Sheesha in a fruit bowl", 125], ["sheesha", "Sheesha over alcohol", 150], ["sheesha", "A new head", 65],
+    ["sheesha", "Sheesha, Al Fakher or Afzal", 99], ["sheesha", "Sheesha, sommelier’s mix", 120], ["sheesha", "Sheesha in a fruit bowl", 125], ["sheesha", "Sheesha over alcohol", 150], ["sheesha", "A new head", 65],
     ["water", "Water, 750 ml", 4], ["ginger", "Ginger ale", 8], ["energy", "Red Bull", 12], ["tea", "Darjeeling tea", 12],
     ["mojito", "Baby Highball, no alcohol", 16], ["juice", "Fresh fruit juice", 11], ["soda", "Coca-Cola, Fanta or Sprite", 8], ["fries", "French fries", 14],
   ], "10% service is on the menu. We added 17% GST. Drink prices are from Fanditha, the resort's beach restaurant."),

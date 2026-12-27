@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { search } from "@/lib/search";
+import { Flavours } from "./Flavours";
 import { Places } from "./Places";
+import { Shops } from "./Shops";
 import { Story } from "./Story";
 import { Tonight } from "./Tonight";
 import { useHere } from "./useHere";
@@ -33,7 +35,9 @@ export function Guide() {
         onSubmit={() => jump("places")} />
       <Places query={query} setQuery={type} island={island} setIsland={setIsland} picked={picked} setPicked={setPicked}
         here={here} onBill={(id) => { setBillAt(id); jump("tonight"); }} />
+      <Flavours onVenue={(v) => { type(v.name); setPicked(v.id); jump("places"); }} />
       <Tonight venueId={billAt} setVenueId={setBillAt} />
+      <Shops />
     </>
   );
 }
