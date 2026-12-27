@@ -48,7 +48,7 @@ const google = (q: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 const yo = (slug: string) => `https://www.yomaldives.com/businesses/${slug}`;
-const rl = (path: string) => ({ label: "Resort Life", href: `https://resortlife.travel/resort/${path}` });
+const rl = (path: string, label = "Resort Life") => ({ label, href: `https://resortlife.travel/resort/${path}` });
 
 export const venues: Venue[] = [
   {
@@ -663,7 +663,7 @@ export const venues: Venue[] = [
     rating: null,
     phone: "668-2600",
     sheesha: "USD 90",
-    sheeshaNote: "Classic and signature mixes. In a fruit bowl 120, over alcohol 150, a new head 60.",
+    sheeshaNote: "Classic and signature mixes. In a fruit bowl 120, over alcohol 150, a new head 60. Plus service and tax.",
     sources: [{ label: "Venue menu", href: "https://cdn.jumeirah.com/api/public/content/e35cdb3f1a524a5d9ce39fdc837da789" }],
   },
   {
@@ -753,7 +753,7 @@ export const venues: Venue[] = [
     rating: null,
     phone: "668-1818",
     sheesha: "USD 85",
-    sheeshaNote: "Two charcoals are included. Extra charcoal is 15.",
+    sheeshaNote: "Two charcoals are included. Extra charcoal is 15. Plus 10% service and 17% tax.",
     sources: [rl("radisson-blu-resort-maldives/dining/mahurab-bar-and-lounge"), { label: "Google Maps", href: google("Mahurab Radisson Blu Resort Maldives Huruelhi") }],
   },
   {
@@ -764,7 +764,7 @@ export const venues: Venue[] = [
     moods: ["sea", "quiet"],
     blurb: "Modern pipes by the pool, including one that lights up like a sabre.",
     hours: [[h(10), pm(11)]], friday: "same", rating: null,
-    sheesha: "USD 80 to 90", sheeshaNote: "Evolution or Nefes X 80, Lightsaber 90.",
+    sheesha: "USD 80 to 100", sheeshaNote: "Evolution or Nefes X 80, Lightsaber 90, Lotus or Ultra 100. Plus service and tax.",
     sources: [rl("intercontinental-maldives-maamunagau-resort-by-ihg/dining/pool-bar")],
   },
   {
@@ -948,7 +948,7 @@ export const venues: Venue[] = [
     hours: [[h(9), next(0, 30)]], friday: "same", rating: 4.8, phone: "666-0527",
     link: { label: "nivakuramathi.com", href: "https://www.nivakuramathi.com/dining/dhoni-bar/" },
     sheesha: "USD 51", sheeshaNote: "Tax is already in the price.",
-    sources: [{ label: "Resort page", href: "https://www.nivakuramathi.com/dining/dhoni-bar/" }],
+    sources: [{ label: "Resort page", href: "https://www.nivakuramathi.com/dining/dhoni-bar/" }, rl("kuramathi-maldives/dining/dhoni-bar")],
   },
   {
     id: "thundi", name: "Thundi Bar, Veligandu",
@@ -956,7 +956,7 @@ export const venues: Venue[] = [
     place: "Veligandu Maldives", moods: ["sea"],
     blurb: "A resort bar that serves until the last guest leaves.",
     hours: [[h(8), null]], friday: "same", hoursNote: "Google says 1 am.", rating: 4.9,
-    sheesha: "USD 50",
+    sheesha: "USD 50", sheeshaNote: "Tax is already in the price.",
     sources: [rl("veligandu-maldives-resort-island/dining/thundi-bar")],
   },
   {
@@ -1053,7 +1053,7 @@ export const venues: Venue[] = [
     blurb: "The dearest plain sheesha we found. It is also served at Fanditha, the beach restaurant.",
     hours: [[h(11), next(1)]], friday: "same", rating: null, phone: "664-8800",
     sheesha: "USD 99", sheeshaNote: "Fruit 125, over alcohol 150, a new head 65. Plus 10% service and tax.",
-    sources: [rl("oneonly-reethi-rah/dining/rah-bar")],
+    sources: [rl("oneonly-reethi-rah/dining/rah-bar"), rl("oneonly-reethi-rah/dining/fanditha", "Fanditha's menu")],
   },
   {
     id: "helios", name: "Helios, Patina",
@@ -1061,7 +1061,7 @@ export const venues: Venue[] = [
     place: "Patina Maldives", moods: ["eat", "sea"],
     blurb: "Greek and Turkish cooking over a fire, with sheesha to finish.",
     hours: [[pm(6), pm(10, 30)]], friday: "same", rating: 4.9,
-    sheesha: "USD 85 to 100", sheeshaNote: "Classic 85, premium 100.",
+    sheesha: "USD 85 to 100", sheeshaNote: "Classic 85, premium 100. Plus 10% service and 17% tax.",
     orders: "Grilled meat or fish from the Mediterranean side of the menu.",
     sources: [rl("patina-maldives-fari-islands/dining/helios")],
   },
@@ -1090,7 +1090,7 @@ export const venues: Venue[] = [
     blurb: "Sheesha by the pool, or a private setting on the beach for two at USD 230.",
     hours: [[h(10), next(0)]], friday: "same", rating: null, phone: "664-1908", sheesha: null,
     orders: "Pizza, served from 10 am to 7 pm.",
-    sources: [rl("heritance-aarah-with-premium-all-inclusive/dining/bandhi")],
+    sources: [rl("heritance-aarah-with-premium-all-inclusive/dining/bandhi"), rl("heritance-aarah-with-premium-all-inclusive/dining/destination-dining", "its private dining page")],
   },
   {
     id: "juju", name: "Juju Bar, Kudafushi",
@@ -1131,7 +1131,7 @@ export const venues: Venue[] = [
     island: "Jawakara", atoll: "Lhaviyani Atoll", resort: true, lat: 5.3375862, lng: 73.6528851,
     place: "Jawakara Islands", moods: ["sea"],
     blurb: "One of three bars here with sheesha. Bonthi and Thila serve it too.",
-    hours: [[h(8), next(0)]], friday: "same", rating: null, phone: "662-9999", sheesha: "USD 60",
+    hours: [[h(8), next(0)]], friday: "same", rating: null, phone: "662-9999", sheesha: "USD 60", sheeshaNote: "Tax is already in the price.",
     sources: [rl("jawakara-islands-maldives/dining/nika-bar")],
   },
   {
@@ -1173,7 +1173,7 @@ export const venues: Venue[] = [
     island: "Niyama", atoll: "Dhaalu Atoll", resort: true, lat: 2.6794359, lng: 72.9276046,
     place: "Niyama Private Islands", moods: ["sea"],
     blurb: "Sheesha at the resort's lagoon-side restaurant. Dune has it as well.",
-    hours: [[h(8), next(0)]], friday: null, hoursNote: "Google's Sunday hours.", rating: 4.8, phone: "676-2828", sheesha: "USD 55",
+    hours: [[h(8), next(0)]], friday: null, hoursNote: "Google's Sunday hours.", rating: 4.8, phone: "676-2828", sheesha: "USD 55", sheeshaNote: "Tax is already in the price.",
     sources: [rl("niyama-private-islands-maldives/dining/blu")],
   },
   {
@@ -1198,7 +1198,7 @@ export const venues: Venue[] = [
     place: "JW Marriott Maldives", moods: ["quiet"],
     blurb: "The most northerly sheesha we found, with a separate room for over-18s in the clubhouse.",
     hours: null, friday: null, rating: null, phone: "654-6666",
-    sheesha: "USD 58 to 98", sheeshaNote: "Standard 58, Medusa 98. The menu prints no currency, so we read it as US dollars.",
+    sheesha: "USD 58 to 98", sheeshaNote: "Standard 58, Medusa 98. Plus service and tax, from an older menu, so check when you book.",
     sources: [{ label: "Venue menu", href: "https://www.marriott.com/content/dam/marriott-digital/jw/apec/hws/m/mlejs/en_us/document/assets/mlejs_aailaa_beverage_menu.pdf" }],
   },
 ];

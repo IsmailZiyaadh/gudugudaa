@@ -95,7 +95,7 @@ function Detail({ v, status, here, route, setRoute, onBill, title: Title = "h3" 
       <p className="small">
         Read from{" "}
         {v.sources.map((s, i) => (
-          <span key={s.label}>{i > 0 && ", "}<a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></span>
+          <span key={s.href}>{i > 0 && ", "}<a href={s.href} target="_blank" rel="noreferrer">{s.label}</a></span>
         ))}{" "}
         on 27 December 2026. The photos show what goes on the table, not this place.
       </p>

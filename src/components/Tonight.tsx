@@ -65,7 +65,7 @@ export function Tonight({ venueId, setVenueId }: { venueId: string; setVenueId: 
                   ? "These are its own menu and prices. Anything marked about is not on that menu, so the price is a typical one."
                   : "These are its own menu and prices."
                 : menu.from === "part"
-                  ? `It publishes only part of its menu. Prices marked about are typical for a ${area} menu.`
+                  ? `We found some of its prices. Any price marked about is a typical ${area} price, not its own.`
                   : menu.from === "known"
                     ? `It has no menu online. We listed what it is known for, at typical ${area} prices.`
                     : `It has no menu online, so this is a typical ${area} menu at typical prices.`}

@@ -18,12 +18,14 @@ Live at https://gudugudaa.vercel.app
 - `src/lib/geo.ts`: distances, road or sea, and the Google Maps links.
 - `src/lib/sheesha.ts`, `studio.ts`, `stage.ts`: the 3D model, its light and its scroll animation.
 - `public/sunset-*.webp`: the footer photo of Hulhumalé, by Shaaz Ahmed (CC BY-SA 3.0).
+- `src/app/not-found.tsx`, `src/components/Smoke.tsx`: the 404 page, where smoke from the coals writes the number.
 - `public/items/`: photos from Wikimedia Commons, credited in `src/lib/credits.ts` and in the footer. `nuts.webp` was supplied by the site owner. `pipe.webp` is a still of our own 3D model.
 
 ## What is real and what is not
 
 Venue facts were read from public pages on 27 December 2026. Seven places have a full menu here:
-Malika Al Layl, Tajine, Kinza, Lyre, Ruby Lounge, B.Heaven and Jumeirah's Café Lounge. Any price
+Malika Al Layl, Tajine, Kinza, Lyre, Ruby Lounge, B.Heaven and Jumeirah's Café Lounge. Another
+set of resorts has its sheesha price, and its drinks prices where it publishes them. Any price
 marked "about" is the middle of those published prices, not the place's own. The suggestions come
 from sample tables we wrote, so the page calls them our picks and never shows them as statistics.
 

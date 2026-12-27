@@ -30,13 +30,16 @@ export type Menu = {
 type Raw = [kind: Kind, label: string, price: number, net?: "net"];
 type Source = { currency: "MVR" | "USD"; service: number; gst: number; taxNote: string; lines: Raw[]; whole: boolean };
 
-/** A resort that publishes its sheesha price but not the rest of its menu. */
-const only = (lines: [label: string, price: number][], net?: "net"): Source => ({
+/**
+ * A resort that publishes some of its prices. "net" means service and tax are
+ * already inside them; "plus" means they are added at the end.
+ */
+const resort = (tax: "net" | "plus", lines: [kind: Kind, label: string, price: number][], note?: string): Source => ({
   currency: "USD", service: 0.1, gst: 0.17, whole: false,
-  taxNote: net
-    ? "Tax is already in the sheesha price. For the rest we assumed 10% service and 17% GST."
-    : "We added the usual resort 10% service and 17% GST.",
-  lines: lines.map(([label, price]) => (net ? ["sheesha", label, price, net] : ["sheesha", label, price])),
+  taxNote: note ?? (tax === "net"
+    ? "Service and tax are already in its own prices. We add 10% service and 17% GST only to the ones marked about."
+    : "We added the usual resort 10% service and 17% GST."),
+  lines: lines.map(([kind, label, price]) => (tax === "net" ? [kind, label, price, "net"] : [kind, label, price])),
 });
 
 /** Copied from each venue's own menu, or a page that reproduces it. */
@@ -52,7 +55,7 @@ const printed: Record<string, Source> = {
       ["mojito", "Virgin mojito", 60], ["mojito", "Passion fruit mojito", 75], ["juice", "Mango juice", 75], ["soda", "Coke", 30],
       ["kottu", "Chicken kottu", 90], ["kottu", "Tuna kottu", 75], ["rice", "Nasi goreng", 90], ["burger", "Beef burger", 95],
       ["burger", "Crispy chicken burger", 90], ["sandwich", "Club sandwich", 90], ["pasta", "Spaghetti carbonara", 95],
-      ["grill", "Chicken kebab", 95], ["fries", "French fries", 55], ["fries", "Cheese fries", 70],
+      ["grill", "Chicken kebab", 105], ["fries", "French fries", 55], ["fries", "Cheese fries", 70],
       ["sing", "Karaoke room, one hour", 300],
     ],
   },
@@ -117,8 +120,8 @@ const printed: Record<string, Source> = {
     ],
   },
   jumeirah: {
-    currency: "USD", service: 0.1, gst: 0.16, whole: true,
-    taxNote: "10% service and 16% GST, as printed on the menu.",
+    currency: "USD", service: 0.1, gst: 0.17, whole: true,
+    taxNote: "10% service is on the menu. It still prints 16% GST, but the resort rate has been 17% since July 2025.",
     lines: [
       ["sheesha", "Sheesha, classic flavour", 90], ["sheesha", "Sheesha in a fruit bowl", 120], ["sheesha", "Sheesha over alcohol", 150], ["sheesha", "A new head", 60],
       ["energy", "Red Bull", 12], ["coffee", "Turkish coffee", 15], ["coffee", "Latte", 10], ["tea", "Tea", 10],
@@ -126,38 +129,69 @@ const printed: Record<string, Source> = {
       ["grill", "Mixed satay", 26], ["sandwich", "Panini", 28], ["sandwich", "Tuna melt", 30], ["fries", "Combo basket", 32],
     ],
   },
-  fez: {
-    currency: "USD", service: 0.1, gst: 0.17, whole: false,
-    taxNote: "Tax is already in the sheesha price. For the rest we assumed 10% service and 17% GST.",
-    lines: [["sheesha", "Sheesha", 40, "net"]],
-  },
-  dusit: {
-    currency: "USD", service: 0.1, gst: 0.17, whole: false,
-    taxNote: "Tax is already in the sheesha price. For the rest we assumed 10% service and 17% GST.",
-    lines: [["sheesha", "Sheesha night, one person", 40, "net"]],
-  },
-  "dhoni-kuramathi": only([["Sheesha", 51]], "net"),
-  thundi: only([["Sheesha", 50]]),
-  iruohsenee: only([["Sheesha", 20]], "net"),
-  fishermans: only([["Sheesha", 23]]),
-  saii: only([["Sheesha", 25]]),
-  fen: only([["Sheesha", 45]], "net"),
-  lobigili: only([["Sheesha", 40.58]]),
-  "rah-bar": {
-    currency: "USD", service: 0.1, gst: 0.17, whole: false,
-    taxNote: "10% service is on the menu. We added 17% GST.",
-    lines: [
-      ["sheesha", "Sheesha, Al Fakher", 99], ["sheesha", "Sheesha in a fruit bowl", 125], ["sheesha", "Sheesha over alcohol", 150], ["sheesha", "A new head", 65],
-      ["water", "Water, 750 ml", 4], ["juice", "Fresh fruit juice", 11],
-    ],
-  },
-  helios: only([["Sheesha, classic", 85], ["Sheesha, premium", 100]]),
-  "nika-bar": only([["Sheesha", 60]]),
-  blu: only([["Sheesha", 55]]),
-  "bell-bar": only([["Sheesha", 40]]),
-  aailaa: only([["Sheesha", 58], ["Medusa sheesha", 98]]),
-  mahurab: only([["Sheesha", 85], ["Extra charcoal", 15]]),
-  intercontinental: only([["Sheesha, Evolution or Nefes X", 80], ["Lightsaber sheesha", 90]]),
+  fez: resort("net", [["sheesha", "Sheesha", 40]]),
+  dusit: resort("net", [["sheesha", "Sheesha night, one person", 40]]),
+  "dhoni-kuramathi": resort("net", [
+    ["sheesha", "Sheesha", 51], ["water", "Acqua Panna, 750 ml", 7], ["energy", "Red Bull", 10], ["coffee", "Americano", 5], ["tea", "Premium tea", 6],
+    ["mojito", "Coconut Kiss mocktail", 11], ["juice", "Fruit juice, 250 ml", 5], ["soda", "Coca-Cola", 5],
+  ]),
+  thundi: resort("net", [
+    ["sheesha", "Sheesha", 50], ["water", "Evian", 12], ["ginger", "Ginger ale", 8], ["coffee", "Americano", 8], ["tea", "Earl Grey tea", 8],
+    ["mojito", "Lemongrass and basil virgin mojito", 15], ["juice", "Cold-pressed orange juice", 14], ["soda", "Coke", 8], ["fries", "French fries", 6],
+  ]),
+  iruohsenee: resort("net", [
+    ["sheesha", "Sheesha", 20], ["water", "Mineral water, 1 litre", 6], ["ginger", "Ginger beer or bitter lemon", 6], ["energy", "Red Bull", 9],
+    ["coffee", "Coffee", 5], ["coffee", "Cappuccino", 6], ["tea", "Tea", 5], ["mojito", "Breeze mocktail", 8], ["juice", "Fresh orange juice", 7],
+    ["soda", "Coke, Fanta or Sprite", 6], ["fries", "Mixed fries", 8],
+  ]),
+  fishermans: resort("plus", [
+    ["sheesha", "Sheesha", 23], ["water", "Mineral water, 1 litre", 3.5], ["energy", "Red Bull", 10], ["coffee", "Cappuccino", 6], ["tea", "Tea", 1.5],
+    ["mojito", "Hukuru Mojito mocktail", 8], ["juice", "Fresh watermelon juice", 8], ["soda", "Coke", 3.5],
+  ], "10% service and 17% GST, as printed on the menu."),
+  saii: resort("plus", [
+    ["sheesha", "Sheesha", 25], ["water", "Water", 10], ["energy", "Energy drink", 10], ["coffee", "Coffee", 7], ["tea", "Tea", 6],
+    ["mojito", "Virgin mojito", 10], ["juice", "Juice", 9], ["soda", "Soft drink", 7],
+  ]),
+  fen: resort("net", [
+    ["sheesha", "Sheesha", 45], ["water", "Still water, 500 ml", 3], ["ginger", "Bundaberg ginger beer", 13], ["energy", "Red Bull", 14],
+    ["coffee", "Americano", 8], ["coffee", "Iced coffee", 10], ["tea", "English breakfast tea", 8], ["tea", "Iced tea", 9],
+    ["mojito", "Lemon Breeze mocktail", 16], ["juice", "Fresh watermelon juice", 14], ["soda", "Coca-Cola", 8],
+  ]),
+  lobigili: resort("plus", [["sheesha", "Sheesha", 40.58]], "10% service and 17% GST, as printed on the menu."),
+  "rah-bar": resort("plus", [
+    ["sheesha", "Sheesha, Al Fakher", 99], ["sheesha", "Sheesha in a fruit bowl", 125], ["sheesha", "Sheesha over alcohol", 150], ["sheesha", "A new head", 65],
+    ["water", "Water, 750 ml", 4], ["ginger", "Ginger ale", 8], ["energy", "Red Bull", 12], ["tea", "Darjeeling tea", 12],
+    ["mojito", "Baby Highball, no alcohol", 16], ["juice", "Fresh fruit juice", 11], ["soda", "Coca-Cola, Fanta or Sprite", 8], ["fries", "French fries", 14],
+  ], "10% service is on the menu. We added 17% GST. Drink prices are from Fanditha, the resort's beach restaurant."),
+  helios: resort("plus", [
+    ["sheesha", "Sheesha, classic", 85], ["sheesha", "Sheesha, premium", 100], ["water", "Evian, 750 ml", 12], ["juice", "Fresh fruit juice", 7], ["soda", "Coca-Cola", 8],
+  ], "10% service and 17% GST, as printed on the menu."),
+  "nika-bar": resort("net", [
+    ["sheesha", "Sheesha", 60], ["water", "Acqua Panna, 500 ml", 12], ["ginger", "Ginger beer", 8], ["energy", "Red Bull", 8], ["coffee", "Americano", 8],
+    ["tea", "Moroccan mint tea", 8], ["mojito", "Melon Cooler mocktail", 14], ["juice", "Fresh watermelon juice", 12], ["soda", "Coca-Cola", 8],
+  ]),
+  blu: resort("net", [
+    ["sheesha", "Sheesha", 55], ["water", "Bonaqua", 13], ["ginger", "Ginger ale", 9], ["energy", "Red Bull", 16], ["coffee", "Americano", 8], ["tea", "Dilmah tea", 8],
+    ["mojito", "Can't Buy Me Love mocktail", 17], ["juice", "Fresh juice", 16], ["soda", "Coca-Cola", 9], ["fries", "French fries", 13],
+  ]),
+  "bell-bar": resort("plus", [
+    ["sheesha", "Sheesha", 40], ["water", "Evian, 330 ml", 8], ["ginger", "Ginger ale", 12], ["energy", "Red Bull", 16], ["coffee", "Americano", 10], ["tea", "Tea", 10],
+    ["mojito", "Berry Me mocktail", 16], ["juice", "Fresh watermelon juice", 12], ["soda", "Coca-Cola", 12],
+  ]),
+  aailaa: resort("plus", [
+    ["sheesha", "Sheesha", 58], ["sheesha", "Medusa sheesha", 98], ["water", "Acqua Panna, 750 ml", 14], ["energy", "Red Bull", 12], ["coffee", "American coffee", 8],
+    ["tea", "Tea", 8], ["juice", "Fresh orange juice", 14], ["soda", "Pepsi or 7up", 8],
+  ], "10% service is on the menu. It still prints 12% GST, so the menu is old; we used today's 17%. Its prices may have gone up too."),
+  mahurab: resort("plus", [["sheesha", "Sheesha", 85], ["sheesha", "Extra charcoal", 15]], "10% service and 17% GST, as printed on the menu."),
+  intercontinental: resort("plus", [
+    ["sheesha", "Sheesha, Evolution or Nefes X", 80], ["sheesha", "Lightsaber sheesha", 90], ["sheesha", "Lotus or Ultra sheesha", 100],
+    ["water", "Evian", 12], ["ginger", "Ginger ale", 6], ["energy", "Red Bull", 6], ["mojito", "Fruity Mojo mocktail", 14],
+    ["juice", "Fresh watermelon juice", 12], ["soda", "Coca-Cola", 6],
+  ], "10% service is on the menu. It dates from 2024 and prints 16% GST; the resort rate has been 17% since July 2025."),
+  juju: resort("plus", [
+    ["water", "Still water, 1 litre", 5], ["ginger", "Ginger ale", 5], ["energy", "Red Bull", 7], ["coffee", "Americano", 5], ["tea", "Earl Grey tea", 3],
+    ["mojito", "Lychee mojito mocktail", 10], ["mojito", "Classic cocktail", 12], ["juice", "Fresh watermelon juice", 10], ["soda", "Coca-Cola", 5], ["fries", "French fries", 4],
+  ], "10% service and 17% GST, as printed on the menu."),
   peppermint: {
     currency: "MVR", service: 0.1, gst: 0.08, whole: false,
     taxNote: "Tax is not published. We assumed 10% service and 8% GST.",
@@ -196,7 +230,6 @@ const known: Record<string, [Kind, string][]> = {
   miai: [["rice", "Maldivian rice dish"]],
   helios: [["grill", "Greek or Turkish grill"]],
   bandhi: [["pizza", "Pizza"]],
-  juju: [["mojito", "Cocktail"], ["juice", "Fruit shake"]],
   "kuda-huraa": [["coffee", "Turkish coffee"], ["sweet", "Baklava and dates"]],
 };
 
@@ -212,7 +245,9 @@ export function typical(kind: Kind, currency: "MVR" | "USD"): number | null {
   const all = Object.values(printed)
     .filter((m) => m.currency === currency)
     // The first line of each kind is the plain one; later lines are the fancier versions.
-    .flatMap((m) => m.lines.filter((l) => l[0] === kind).slice(0, 1).map((l) => l[2]))
+    // A dollar price with tax inside it is brought back to its price before tax, since the bill adds tax again.
+    .flatMap((m) => m.lines.filter((l) => l[0] === kind).slice(0, 1)
+      .map((l) => (l[3] && currency === "USD" ? l[2] / ((1 + m.service) * (1 + m.gst)) : l[2])))
     .sort((a, b) => a - b);
   // No town menu we read sells pizza, so go by a plate of pasta.
   if (!all.length && kind === "pizza") return typical("pasta", currency);
@@ -251,7 +286,7 @@ function build(v: Venue): Menu {
     const food = extra.filter((e) => !BASE.includes(e[0]));
     lines.push(...food.flatMap((e) => fill(...e)));
     if (!food.length && !v.resort) lines.push(...fill("kottu", plainLabel.kottu!));
-    if (!food.some((e) => e[0] === "fries")) lines.push(...fill("fries", v.resort ? "Bar snack" : plainLabel.fries!));
+    if (!has("fries") && !food.some((e) => e[0] === "fries")) lines.push(...fill("fries", v.resort ? "Bar snack" : plainLabel.fries!));
     if (v.moods.includes("sing") && !v.resort) lines.push(...fill("sing", "Karaoke room, one hour"));
   }
   return {
